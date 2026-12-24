@@ -207,3 +207,13 @@
 }
 @media (max-width: 340px) { .compact-guide .guide-explore-grid { grid-template-columns: minmax(0,1fr); } }
 @media (prefers-reduced-motion: reduce) { .app > aside :is(.nav,.feature-nav), .compact-guide .guide-explore-card { transition: none; } }
+
+/* Live-release refinements: keep guide search flat, regular-weight headings and single-line rail labels. */
+.main:has(.admin-dashboard) > .titlebar .title,
+.main:has(.compact-guide) > .titlebar .title { font-size: 23px !important; font-weight: 500 !important; white-space: normal !important; }
+.compact-guide .guide-search input { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; }
+.app > aside .feature-label > span:last-child { white-space: nowrap; font-size: 11px; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .main:has(.admin-dashboard) > .titlebar .title,
+  .main:has(.compact-guide) > .titlebar .title { font-size: 20px !important; }
+}

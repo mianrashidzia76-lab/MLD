@@ -96,5 +96,7 @@
         </dialog>
     @endforeach
 </div>
-<script src="/crm-guide.js?v={{ filemtime(public_path('crm-guide.js')) }}" defer></script>
+<script id="mld-guide-interactions">
+@include('partials.guide-interactions')
+</script>
 @endsection

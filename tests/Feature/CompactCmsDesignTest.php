@@ -27,7 +27,7 @@ class CompactCmsDesignTest extends TestCase
             ->assertSee('data-guide-open="instructions"', false)
             ->assertSee('id="guide-dialog-instructions"', false)
             ->assertSee('id="guide-dialog-profile"', false)
-            ->assertSee('crm-guide.js');
+            ->assertSee('id="mld-guide-interactions"', false);
     }
 
     public function test_staff_guide_only_renders_permitted_topics_and_client_is_denied(): void
