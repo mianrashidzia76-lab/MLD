@@ -278,8 +278,8 @@
 <summary>Instruction form</summary>
 <p class="mld-instruction-preview-note" id="form-preview-note"><strong>Signed-in instruction.</strong> Submit only details and documents you are authorised to share with ML Doctors.</p>
 <form class="space-y-12" enctype="multipart/form-data" id="formal-instruction-form" method="post" action="/online-instructions" aria-describedby="form-preview-note">
-@csrf
-<input type="hidden" name="submission_id" value="{{ $submissionId }}">
+<?= csrf_field() ?>
+<input type="hidden" name="submission_id" value="<?= e($submissionId) ?>">
 <!-- Anti-spam Honeypot -->
 <input autocomplete="off" class="hidden" name="case_ref_hp" tabindex="-1" type="text"/>
 <div class="mld-instruction-progress" hidden>
@@ -310,13 +310,13 @@
 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="instructing-party-name">
                   Instructing party name <span class="text-red-500">*</span>
 </label>
-<input autocomplete="organization" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald focus:border-brand-emerald bg-white text-slate-800 transition-all" id="instructing-party-name" name="instructing_party_name" readonly value="{{ $firm->data['name'] ?? $firm->title }}" placeholder="e.g. Harrington Solicitors LLP / Claims Management Ltd" required="" type="text"/>
+<input autocomplete="organization" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald focus:border-brand-emerald bg-white text-slate-800 transition-all" id="instructing-party-name" name="instructing_party_name" readonly value="<?= e($firm->data['name'] ?? $firm->title) ?>" placeholder="e.g. Harrington Solicitors LLP / Claims Management Ltd" required="" type="text"/>
 </div>
 <div>
 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="ip-file-handler-name">
                   IP file handler name <span class="text-red-500">*</span>
 </label>
-<input autocomplete="name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald focus:border-brand-emerald bg-white text-slate-800 transition-all" id="ip-file-handler-name" name="ip_file_handler_name" readonly value="{{ auth()->user()->name }}" placeholder="e.g. David Richardson" required="" type="text"/>
+<input autocomplete="name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald focus:border-brand-emerald bg-white text-slate-800 transition-all" id="ip-file-handler-name" name="ip_file_handler_name" readonly value="<?= e(auth()->user()->name) ?>" placeholder="e.g. David Richardson" required="" type="text"/>
 </div>
 <div>
 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="ip-reference-number">
@@ -328,7 +328,7 @@
 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="solicitor-email">
                   Email address <span class="text-red-500">*</span>
 </label>
-<input autocomplete="email" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald focus:border-brand-emerald bg-white text-slate-800 transition-all" id="solicitor-email" name="solicitor_email" readonly value="{{ auth()->user()->email }}" placeholder="e.g. d.richardson@harringtonlaw.co.uk" required="" type="email"/>
+<input autocomplete="email" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald focus:border-brand-emerald bg-white text-slate-800 transition-all" id="solicitor-email" name="solicitor_email" readonly value="<?= e(auth()->user()->email) ?>" placeholder="e.g. d.richardson@harringtonlaw.co.uk" required="" type="email"/>
 </div>
 <div class="sm:col-span-2">
 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="solicitor-phone">
