@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CrmController;
+use App\Http\Controllers\OnlineInstructionsController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\WorkflowController;
 use App\Http\Controllers\XeroController;
@@ -16,6 +17,9 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/xero/webhook', [XeroController::class, 'webhook'])->middleware('throttle:120,1');
 Route::middleware(['auth', ActiveAccount::class])->group(function () {
+    Route::get('/online-instructions', [OnlineInstructionsController::class, 'show'])->name('online-instructions.show');
+    Route::post('/online-instructions', [OnlineInstructionsController::class, 'store'])
+        ->middleware('throttle:5,1')->name('online-instructions.store');
     Route::get('/user-guide', function () {
         abort_unless(auth()->user()->role !== 'client', 403);
         return view('user-guide');
