@@ -297,6 +297,14 @@
             @endif
         @endif
 
+        @if(auth()->user()->role !== 'client')
+        <div class="group">HELP &amp; SUPPORT</div>
+        <a class="nav {{ request()->is('user-guide') ? 'sel' : '' }}" href="/user-guide">
+            <span class="motif"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5.5c3.5-1 7.2-.5 11 2v19c-3.8-2.5-7.5-3-11-2zM27 5.5c-3.5-1-7.2-.5-11 2v19c3.8-2.5 7.5-3 11-2z" fill="#e8f1f5" stroke="#253246" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 11h4M8.5 15h4M19.5 11h4M19.5 15h4" stroke="#65a483" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            USER GUIDE
+        </a>
+        @endif
+
         @if(auth()->user()->role !== 'admin')
         <a class="nav {{ request()->is('profile*') ? 'sel' : '' }}" href="/profile">
             <span class="motif"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="5" fill="#ffd15a" stroke="#253246" stroke-width="1.8"/><path d="M6 27c1-5.5 4.5-8.5 10-8.5s9 3 10 8.5" fill="#72bed0" stroke="#253246" stroke-width="1.8"/></svg></span>

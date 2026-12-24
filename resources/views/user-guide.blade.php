@@ -2,65 +2,86 @@
 
 @section('content')
 <div class="crumb">Case Management / User Guide</div>
-<div class="section-kicker">HELP &amp; WORKFLOWS</div>
-<div class="titlebar">
+<div class="section-kicker">HELP &amp; SUPPORT</div>
+<div class="titlebar user-guide-titlebar">
     <div>
-        <h1 class="title">CRM USER GUIDE</h1>
-        <div class="subtitle">A practical walkthrough for managing instructions, cases and day-to-day work in the ML Doctors CRM.</div>
+        <h1 class="title">MLD CMS USER GUIDE</h1>
+        <div class="subtitle">Understand the workspace, find the right menu and follow the main case workflows.</div>
     </div>
-    <a class="btn" href="/">BACK TO DASHBOARD</a>
 </div>
 
 <main class="user-guide-page">
-    <section class="user-guide-welcome">
-        <div class="user-guide-book" aria-hidden="true">📘</div>
-        <div>
-            <span class="user-guide-eyebrow">START HERE</span>
-            <h2>Find your way around the workspace</h2>
-            <p>Your menus and actions depend on the access assigned to your account. Use the guide below to follow each workflow, then open the relevant CRM section using its shortcut.</p>
+    <section class="guide-hero">
+        <div class="guide-hero-copy">
+            <span class="guide-hero-pill">MLD CMS USER GUIDE</span>
+            <p>Choose a menu item to see what it does, what you can do there and how to open it.</p>
+        </div>
+        <div class="guide-brand-mark" aria-hidden="true"><span>ML</span></div>
+    </section>
+
+    <section class="guide-explore" aria-labelledby="guideExploreTitle">
+        <h2 id="guideExploreTitle">EXPLORE THE WORKSPACE</h2>
+        <p class="guide-section-intro">Your menu is based on your account and permissions. Select a card to open that area.</p>
+        @php($guideCards = [
+            ['title' => 'Dashboard', 'description' => 'See case activity, outstanding work and shortcuts.', 'href' => '/', 'permission' => null, 'icon' => '▦', 'tone' => 'green'],
+            ['title' => 'Case overview', 'description' => 'Open a case workspace and review its timeline.', 'href' => '/records/cases', 'permission' => 'cases', 'icon' => '◎', 'tone' => 'blue'],
+            ['title' => 'New instructions', 'description' => 'Enter a referral manually or upload one for AI extraction.', 'href' => '/records/cases/create', 'permission' => 'cases', 'icon' => '＋', 'tone' => 'green'],
+            ['title' => 'Medical cases', 'description' => 'Search the register, check status and update case records.', 'href' => '/records/cases', 'permission' => 'cases', 'icon' => '▤', 'tone' => 'blue'],
+            ['title' => 'Appointments', 'description' => 'Review scheduled examinations and linked case activity.', 'href' => '/records/appointments', 'permission' => 'appointments', 'icon' => '▦', 'tone' => 'green'],
+            ['title' => 'Reports', 'description' => 'Review report records and outstanding expert actions.', 'href' => '/records/reports', 'permission' => 'reports', 'icon' => '▧', 'tone' => 'coral'],
+            ['title' => 'Financials', 'description' => 'Follow invoice and payment status for permitted records.', 'href' => '/financials', 'permission' => 'invoices', 'icon' => '£', 'tone' => 'green'],
+            ['title' => 'Master directories', 'description' => 'Maintain expert, instructing party and service provider records.', 'href' => '/records/contacts', 'permission' => 'contacts', 'icon' => '▣', 'tone' => 'blue'],
+            ['title' => 'Medical experts', 'description' => 'Find expert profiles, specialisms and contact details.', 'href' => '/records/contacts?type=Expert', 'permission' => 'expert', 'icon' => '✚', 'tone' => 'green'],
+            ['title' => 'Clients &amp; IPs', 'description' => 'Open instructing party and client directory records.', 'href' => '/records/contacts?type=Solicitor', 'permission' => 'solicitor', 'icon' => '♙', 'tone' => 'coral'],
+            ['title' => 'Diagnostics', 'description' => 'Manage diagnostic services and related case records.', 'href' => '/records/diagnostics', 'permission' => 'diagnostics', 'icon' => '⌕', 'tone' => 'blue'],
+            ['title' => 'Rehabilitation', 'description' => 'Review rehabilitation providers and case services.', 'href' => '/records/rehab', 'permission' => 'rehab', 'icon' => '♡', 'tone' => 'coral'],
+            ['title' => 'MI reports', 'description' => 'Review management information by date, stage and party.', 'href' => '/mi-reports', 'permission' => 'mi_reports', 'icon' => '▥', 'tone' => 'green'],
+            ['title' => 'Calendar', 'description' => 'See appointments and scheduled case work by date.', 'href' => '/calendar', 'permission' => 'calendar', 'icon' => '▦', 'tone' => 'blue'],
+            ['title' => 'System settings', 'description' => 'Manage company details and CRM configuration.', 'href' => '/settings', 'permission' => 'admin', 'icon' => '⚙', 'tone' => 'green'],
+            ['title' => 'Access &amp; users', 'description' => 'Create, approve and manage team logins and permissions.', 'href' => '/settings/access', 'permission' => 'admin', 'icon' => '♙', 'tone' => 'coral'],
+        ])
+        <div class="guide-explore-grid">
+            @foreach($guideCards as $card)
+                @php($showGuideCard = match($card['permission']) {
+                    null => true,
+                    'admin' => auth()->user()->role === 'admin',
+                    'expert' => auth()->user()->canContact('Expert'),
+                    'solicitor' => auth()->user()->canContact('Solicitor'),
+                    default => auth()->user()->canAccess($card['permission']),
+                })
+                @if($showGuideCard)
+                    <a class="guide-explore-card" href="{{ $card['href'] }}">
+                        <span class="guide-card-icon tone-{{ $card['tone'] }}" aria-hidden="true">{{ $card['icon'] }}</span>
+                        <span class="guide-card-copy"><strong>{{ $card['title'] }}</strong><span>{{ $card['description'] }}</span></span>
+                        <span class="guide-card-arrow" aria-hidden="true">↗</span>
+                    </a>
+                @endif
+            @endforeach
         </div>
     </section>
 
-    <nav class="user-guide-index" aria-label="Guide contents">
-        <a href="#getting-started">Getting started</a>
-        <a href="#instructions">New instructions</a>
-        <a href="#cases">Managing cases</a>
-        <a href="#directories">Directories &amp; appointments</a>
-        <a href="#reports">Reports &amp; finance</a>
-        <a href="#access">Users &amp; permissions</a>
-    </nav>
+    <section class="guide-workflows" aria-labelledby="guideWorkflowTitle">
+        <h2 id="guideWorkflowTitle">COMMON WORKFLOWS</h2>
+        <div class="guide-workflow-grid">
+            <article class="guide-workflow-card">
+                <span class="guide-workflow-number">01</span>
+                <div><h3>Receive an instruction</h3><p>Open New Instructions, upload or enter the referral, verify extracted details, assign the IP and expert, then create the case.</p></div>
+            </article>
+            <article class="guide-workflow-card">
+                <span class="guide-workflow-number">02</span>
+                <div><h3>Keep a case up to date</h3><p>Open Medical Cases, select a case, then use its tabs to update details, timeline, documents, appointments and notes.</p></div>
+            </article>
+            <article class="guide-workflow-card">
+                <span class="guide-workflow-number">03</span>
+                <div><h3>Add a missing directory record</h3><p>Use ADD IP or ADD ME from instruction entry, or open Master Directories to add the record there.</p></div>
+            </article>
+            <article class="guide-workflow-card">
+                <span class="guide-workflow-number">04</span>
+                <div><h3>Manage team access</h3><p>Super Admins create and approve logins in Access &amp; Users, and assign each Standard User the menu areas and actions they need.</p></div>
+            </article>
+        </div>
+    </section>
 
-    <div class="user-guide-grid">
-        <section class="user-guide-card" id="getting-started">
-            <span class="guide-step">01</span><div><h2>Getting started</h2><p>Sign in with your approved work email and password. Check the role shown in the header before you begin. If you cannot sign in, ask a Super Admin to confirm that your account is active.</p>
-            <ul><li><strong>Case View</strong> opens the client-facing view for a preview.</li><li>The calendar and notification controls are in the header.</li><li>Use the account menu to open your profile or sign out.</li></ul></div>
-        </section>
-        <section class="user-guide-card" id="instructions">
-            <span class="guide-step">02</span><div><h2>Record a new instruction</h2><p>Open <strong>New Instructions</strong> to enter a referral manually or upload an instruction for AI-assisted extraction.</p>
-            <ol><li>Upload or drop the instruction file into the intake area.</li><li>Check every extracted field against the source document and correct anything that is wrong.</li><li>Select the instructing party and medical expert. Use <strong>ADD IP</strong> or <strong>ADD ME</strong> if the directory entry is missing.</li><li>Complete the required case details and review the form.</li><li>Create the case only after the information is accurate.</li></ol>
-            @if(auth()->user()->canAccess('cases'))<a class="guide-action" href="/records/cases/create">OPEN NEW INSTRUCTIONS <span aria-hidden="true">→</span></a>@endif</div>
-        </section>
-        <section class="user-guide-card" id="cases">
-            <span class="guide-step">03</span><div><h2>Manage a case</h2><p>Open <strong>Medical Cases</strong> to search and filter the register. Select a case row or its view action to open the record; choose edit to update it.</p>
-            <ul><li>Use the case timeline to check the current stage and key milestones.</li><li>Add dated notes to keep the case history clear.</li><li>Upload and review documents from the case record.</li><li>Use the case timer when you need to record work time.</li></ul>
-            @if(auth()->user()->canAccess('cases'))<a class="guide-action" href="/records/cases">OPEN MEDICAL CASES <span aria-hidden="true">→</span></a>@endif</div>
-        </section>
-        <section class="user-guide-card" id="directories">
-            <span class="guide-step">04</span><div><h2>Directories &amp; appointments</h2><p>Keep instructing parties and medical experts current in the directory. Add accurate contact and professional details, and check that each entry is active before assigning it to a case.</p>
-            <p>Use the calendar to move between dates and review scheduled appointments, reports and other case events. Open an event to go to its linked record.</p>
-            @if(auth()->user()->canAccess('calendar'))<a class="guide-action" href="/calendar">OPEN CALENDAR <span aria-hidden="true">→</span></a>@endif</div>
-        </section>
-        <section class="user-guide-card" id="reports">
-            <span class="guide-step">05</span><div><h2>Reports &amp; finance</h2><p>Use MI Reports to review operational information and export permitted data. Financial records and company financials are available only to users whose role and permissions allow access.</p>
-            <ul><li>Check case and report details before relying on a summary.</li><li>Review invoice status and payment information in the financial area.</li><li>Contact a Super Admin if a required menu is not available.</li></ul></div>
-        </section>
-        <section class="user-guide-card" id="access">
-            <span class="guide-step">06</span><div><h2>Users &amp; permissions</h2><p>Only a Super Admin can create and approve team logins. Standard User access is assigned by section and action, and can be adjusted later from Access &amp; Users.</p>
-            <ol><li>Open System Settings, then Access &amp; Users.</li><li>Enter the team member’s details and choose their login type.</li><li>For a Standard User, assign only the sections and actions they need.</li><li>Create the login for approval, review it, then approve it.</li></ol>
-            @if(auth()->user()->role === 'admin')<a class="guide-action" href="/settings/access">OPEN ACCESS &amp; USERS <span aria-hidden="true">→</span></a>@endif</div>
-        </section>
-    </div>
-
-    <aside class="user-guide-help"><span aria-hidden="true">✦</span><div><h2>Need help?</h2><p>If a menu or action is missing, ask your Super Admin to check your permissions. For an unexpected error, note the case reference and the step you were completing.</p></div></aside>
+    <aside class="guide-help-note"><span aria-hidden="true">i</span><p><strong>Need help?</strong> If a menu item is missing, ask a Super Admin to review your permissions. For a case issue, include the case reference and the action you were completing.</p></aside>
 </main>
 @endsection
