@@ -2679,3 +2679,115 @@ aside .motif svg, aside .feature-motif svg { filter: url(#menuIcon3d); }
   .guide-explore-card { min-height: 76px; padding: 11px; }
   .guide-workflow-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Screenshot-matched primary sidebar: compact white portal rail, framed accordion rows and green active item. */
+@media (min-width: 761px) {
+  .app > aside {
+    width: 300px !important;
+    padding: 18px 13px 24px !important;
+    background: #fff !important;
+    border-right: 1px solid #dce3ed !important;
+    box-shadow: none !important;
+  }
+}
+.app > aside .sidebrand {
+  padding: 12px 9px 16px !important;
+  margin: 0 0 12px !important;
+  border-bottom: 2px solid #dfe5ed !important;
+  color: #172957 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: .105em !important;
+}
+.app > aside .group {
+  padding: 12px 10px 7px !important;
+  margin-top: 8px !important;
+  color: #7b8798 !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .18em !important;
+}
+.app > aside .nav {
+  min-height: 54px !important;
+  gap: 12px !important;
+  padding: 8px 10px !important;
+  margin: 2px 0 5px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e1e6ed !important;
+  border-radius: 10px !important;
+  color: #526177 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: .015em !important;
+  background: #fff !important;
+}
+.app > aside .nav:hover {
+  background: #f4f8f7 !important;
+  color: #123c3a !important;
+}
+.app > aside .nav.sel {
+  min-height: 56px !important;
+  color: #146b5b !important;
+  background: #e5f4f0 !important;
+  border: 1px solid #a9d5c8 !important;
+  box-shadow: inset 4px 0 #168276, 0 1px 2px #12294a0c !important;
+}
+.app > aside .motif,
+.app > aside .feature-motif {
+  width: 38px !important;
+  height: 38px !important;
+  border: 1px solid #edf0f4 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg,#fff,#f2f5f8) !important;
+  box-shadow: 0 2px 3px #16264a26, inset 0 1px #fff !important;
+}
+.app > aside .motif svg,
+.app > aside .feature-motif svg {
+  width: 23px !important;
+  height: 23px !important;
+}
+.app > aside .feature-nav {
+  min-height: 58px !important;
+  padding: 7px 9px !important;
+  margin: 5px 0 9px !important;
+  border: 1px solid #cbd9e8 !important;
+  border-bottom: 2px solid #9eb7ce !important;
+  border-radius: 12px !important;
+  color: #1b2d57 !important;
+  background: linear-gradient(180deg,#fff,#f1f5fa) !important;
+  box-shadow: 0 2px 4px #17295718 !important;
+  font-weight: 600 !important;
+}
+.app > aside .feature-nav:hover,
+.app > aside .feature-nav[aria-expanded="true"] {
+  background: linear-gradient(180deg,#f1fbf8,#e7f4f0) !important;
+  border-color: #a9d5c8 !important;
+  color: #146b5b !important;
+}
+.app > aside .feature-nav.sel {
+  box-shadow: 0 2px 4px #17295718 !important;
+}
+.app > aside .feature-label { gap: 10px !important; }
+.app > aside .feature-chevron {
+  width: 32px !important; height: 32px !important;
+  border: 1px solid #d6dfeb !important; border-radius: 8px !important;
+  background: #fff !important; box-shadow: 0 1px 2px #17295720 !important;
+}
+.app > aside .subnav {
+  gap: 5px !important;
+  padding: 2px 0 8px 42px !important;
+  margin: -1px 0 7px 10px !important;
+  border-left: 2px solid #dce7e8 !important;
+}
+.app > aside .subnav a {
+  padding: 9px 10px !important;
+  border-radius: 7px !important;
+  color: #526177 !important;
+  font-size: 12px !important;
+}
+.app > aside .subnav a.active {
+  color: #146b5b !important;
+  background: #e5f4f0 !important;
+  font-weight: 600 !important;
+}
