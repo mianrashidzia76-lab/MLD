@@ -86,6 +86,27 @@ h1, h2, h3, h4, h5, h6, .title, .card h2, .group, .sidebrand, legend { color: va
   box-shadow: 0 3px 9px #05014a20;
   outline: none;
 }
+.user-guide-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 7px 11px;
+  border: 1px solid #05014a;
+  border-radius: 9px;
+  background: #f2f8f2;
+  color: #174d2a;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .025em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px #071b3512;
+  transition: color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.user-guide-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.user-guide-link:hover, .user-guide-link:focus-visible { color: #05014a; border-color: #CE524E; box-shadow: 0 3px 9px #05014a20; transform: translateY(-1px); outline: none; }
 .role-session-pill {
   display: inline-flex;
   align-items: center;
@@ -1459,6 +1480,8 @@ aside { height: 100vh; }
   .secure-strip span, .role-session-pill, .cv-extra { display: none; }
   .role-login-actions { gap: 6px; }
   .role-signout { white-space: nowrap; }
+  .user-guide-link { padding: 7px 8px; gap: 5px; font-size: 10px; }
+  .user-guide-link svg { width: 14px; height: 14px; }
   .brand-card { justify-self: start; margin-left: 60px; width: min(180px, calc(100vw - 180px)); }
 }
 @media (max-width: 1100px) { .report-tabs { flex-wrap: wrap; overflow: visible; row-gap: 6px; } }
@@ -1468,6 +1491,34 @@ aside { height: 100vh; }
   .case-ip-picker input, .directory-picker input { flex: 1 1 auto; min-width: 0; }
   .case-ip-picker .btn, .directory-picker .btn { flex: none; padding: 0 12px; }
 }
+
+/* On-page CRM user guide */
+.user-guide-page { max-width: 1180px; margin: 0 auto; }
+.user-guide-welcome { display: flex; align-items: center; gap: 18px; padding: 23px 26px; border: 1px solid #d8e2dc; border-left: 4px solid #5c9366; border-radius: 16px; background: linear-gradient(115deg, #f2f8f2, #fff 70%); box-shadow: 0 8px 22px #071b3509; }
+.user-guide-book { display: grid; place-items: center; flex: 0 0 54px; width: 54px; height: 54px; border: 1px solid #d7e5db; border-radius: 14px; background: #e8f3eb; font-size: 26px; box-shadow: 0 3px 0 #174d2a16; }
+.user-guide-eyebrow { color: #5c9366; font-size: 10px; letter-spacing: .15em; }
+.user-guide-welcome h2 { margin: 3px 0 6px; color: #05014a; font-size: 20px; font-weight: 500; text-transform: uppercase; }
+.user-guide-welcome p { max-width: 780px; margin: 0; color: #596878; font-size: 13px; line-height: 1.6; }
+.user-guide-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; padding: 12px; border: 1px solid #e0e5e8; border-radius: 12px; background: #fff; }
+.user-guide-index a { padding: 8px 11px; border: 1px solid #e0e5e8; border-radius: 8px; color: #174d2a; background: #f5f9f5; font-size: 11px; text-decoration: none; transition: .16s ease; }
+.user-guide-index a:hover, .user-guide-index a:focus-visible { color: #05014a; border-color: #CE524E; background: #fff; outline: none; }
+.user-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.user-guide-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 13px; padding: 19px; border: 1px solid #dce2e7; border-radius: 14px; background: #fff; box-shadow: 0 4px 12px #071b3508; scroll-margin-top: 18px; }
+.guide-step { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #d6e5da; border-radius: 10px; background: #edf6ef; color: #39764c; font-size: 12px; }
+.user-guide-card h2, .user-guide-help h2 { margin: 1px 0 8px; color: #05014a; font-size: 15px; font-weight: 500; text-transform: uppercase; }
+.user-guide-card p, .user-guide-card li, .user-guide-help p { color: #596878; font-size: 12px; line-height: 1.65; }
+.user-guide-card p { margin: 0 0 8px; }
+.user-guide-card ul, .user-guide-card ol { margin: 6px 0 0; padding-left: 18px; }
+.user-guide-card li { margin: 3px 0; }
+.user-guide-card strong { color: #253246; font-weight: 600; }
+.guide-action { display: inline-flex; align-items: center; gap: 9px; margin-top: 12px; padding: 8px 11px; border: 1px solid #c9d9ce; border-radius: 8px; background: #f1f8f2; color: #174d2a; font-size: 10px; letter-spacing: .025em; text-decoration: none; transition: .16s ease; }
+.guide-action:hover, .guide-action:focus-visible { border-color: #CE524E; color: #05014a; box-shadow: 0 3px 9px #05014a16; outline: none; }
+.user-guide-help { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 16px 19px; border: 1px solid #dce2e7; border-radius: 13px; background: #f5f8fb; }
+.user-guide-help > span { color: #5c9366; font-size: 20px; }
+.user-guide-help h2 { margin-bottom: 3px; }
+.user-guide-help p { margin: 0; }
+@media (max-width: 760px) { .user-guide-grid { grid-template-columns: 1fr; } .user-guide-welcome { align-items: flex-start; padding: 18px; } .user-guide-index { gap: 6px; } }
+@media (max-width: 600px) { .user-guide-book { flex-basis: 42px; width: 42px; height: 42px; font-size: 21px; } .user-guide-welcome h2 { font-size: 16px; } .user-guide-card { padding: 15px; gap: 10px; } }
 @media (max-width: 900px) {
   .mobile-menu-open .notif-trigger, .mobile-menu-open .portal-messages-trigger, .mobile-menu-open .notification-panel { z-index: 61; }
   .mobile-menu-open .mobile-menu-toggle { position: fixed; top: 12px; left: calc(min(85vw, 320px) + 10px); }

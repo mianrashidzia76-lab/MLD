@@ -16,6 +16,7 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/xero/webhook', [XeroController::class, 'webhook'])->middleware('throttle:120,1');
 Route::middleware(['auth', ActiveAccount::class])->group(function () {
+    Route::view('/user-guide', 'user-guide')->name('user-guide');
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/calendar', [WorkflowController::class, 'calendar']);
     Route::get('/mi-reports', [WorkflowController::class, 'reports']);

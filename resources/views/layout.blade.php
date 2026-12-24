@@ -19,6 +19,10 @@
             <a class="client-view-toggle" href="/portal?preview=client" title="See the portal as a client sees it">
                 <span aria-hidden="true">◉</span> CASE VIEW<span class="cv-extra"> (CLIENT VIEW)</span>
             </a>
+            <a class="user-guide-link" href="/user-guide" title="Open the CRM user guide" aria-label="Open the CRM user guide">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5c2.8-.9 5.3-.4 7.5 1.2 2.2-1.6 4.7-2.1 7.5-1.2v13c-2.8-.9-5.3-.4-7.5 1.2-2.2-1.6-4.7-2.1-7.5-1.2z"/><path d="M12 6.8v12.8"/></svg>
+                USER GUIDE
+            </a>
         @endif
         <span class="role-session-pill">{{ auth()->user()->role === 'admin' ? 'Super Admin' : (\App\Models\User::PORTAL_TYPES[auth()->user()->portalType()] ?? ucfirst(auth()->user()->role)) }}</span>
         <div class="session-menu-wrap">
