@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', ($company->name ?? 'ML Doctors') . ' · Case Management')</title>
     <link rel="stylesheet" href="/crm.css?v={{ filemtime(public_path('crm.css')) }}">
+    <link rel="stylesheet" href="/crm-compact.css?v={{ filemtime(public_path('crm-compact.css')) }}">
 </head>
 <body>
 @auth
