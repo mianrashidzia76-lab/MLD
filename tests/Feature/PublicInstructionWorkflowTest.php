@@ -56,7 +56,7 @@ class PublicInstructionWorkflowTest extends TestCase
         $this->post('/unallocated-cases/'.$id,$data+['action'=>'process','reviewed'=>'yes','authorized'=>'yes'])->assertRedirect();
         $this->assertDatabaseCount('web_case_grants',1);
         $this->assertDatabaseCount('web_mail_outbox',2);
-        $other=CrmRecord::create(['module'=>'cases','title'=>'Other private case','reference'=>'MLD-OTHER','status'=>'New','data'=>[]]);
+        $other=CrmRecord::create(['module'=>'cases','title'=>'Other private case','reference'=>'MLD-OTHER','status'=>'New','created_by'=>$admin->id,'data'=>[]]);
         $viewer=DB::table('web_case_viewers')->value('id'); $token=PublicIntake::token($viewer);
         $this->post('/logout');
         $this->get('/view-your-case/activate/'.$token)->assertOk();
