@@ -20,17 +20,34 @@ class AppServiceProvider extends ServiceProvider
     {
         URL::forceScheme('https');
 
+        if (config('public_intake.enabled')) {
+            CrmRecord::saved(function (CrmRecord $case) {
+                if ($case->wasChanged(['data','status']) || $case->wasRecentlyCreated) {
+                    \App\Services\PublicIntake::recordStage($case);
+                }
+            });
+        }
+
         View::composer('layout', function ($view) {
             $company = DB::table('company_settings')->first();
             $user = Auth::user();
             $headerTasks = [];
             $latestCaseId = null;
+            $unallocatedCount = 0;
 
             if ($user && $user->active) {
                 $today = now()->toDateString();
 
                 if ($user->role !== 'client') {
                     if ($user->canAccess('cases')) {
+                        if (config('public_intake.enabled')) {
+                            $pending = DB::table('web_instructions')->whereIn('status',['Unallocated','Allocated','Awaiting information']);
+                            $unallocatedCount = (clone $pending)->count();
+                            foreach ((clone $pending)->latest('created_at')->limit(10)->get(['id','status']) as $instruction) {
+                                $headerTasks[] = ['kind'=>'intake','title'=>'Online instruction — '.$instruction->status,'detail'=>'Review and process website instruction','url'=>'/unallocated-cases/'.$instruction->id];
+                            }
+                            if ($unallocatedCount > 10) $headerTasks[] = ['kind'=>'intake','title'=>'View all unallocated cases','detail'=>$unallocatedCount.' instructions awaiting processing','url'=>'/unallocated-cases'];
+                        }
                         $latestCaseId = CrmRecord::where('module', 'cases')
                             ->latest('updated_at')
                             ->value('id');
@@ -94,7 +111,8 @@ class AppServiceProvider extends ServiceProvider
                 'portalApprovalCount' => $portalApprovalCount,
                 'company' => $company,
                 'headerTasks' => $headerTasks,
-                'headerTaskCount' => count($headerTasks),
+                'headerTaskCount' => count(array_filter($headerTasks, fn($t)=>$t['kind']!=='intake')) + $unallocatedCount,
+                'unallocatedCount' => $unallocatedCount,
                 'latestCaseId' => $latestCaseId,
             ]);
         });

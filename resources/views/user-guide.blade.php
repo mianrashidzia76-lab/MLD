@@ -40,6 +40,9 @@
     $quickLinks = ['instructions' => 'Receive an instruction', 'cases' => 'Keep a case up to date', 'directories' => 'Add a missing directory record', 'profile' => 'Manage team access'];
 @endphp
 <div class="user-guide-page compact-guide" id="mldGuide">
+@if(config('public_intake.enabled') && auth()->user()->canAccess('cases'))
+<section class="guide-explore"><h2>UNALLOCATED CASES</h2><p>Open the Unallocated Cases menu or select an online instruction from Pending Tasks. Review the sender, case details and scanned attachments. Verify the sender's authority and email address, then create a new case only when all information is sufficient.</p><a class="btn" href="/unallocated-cases">OPEN UNALLOCATED CASES</a></section>
+@endif
     <label class="guide-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
         <input id="guideSearch" type="search" aria-label="Search the user guide" placeholder="Search the user guide…" autocomplete="off">

@@ -93,9 +93,9 @@
     </div>
 </header>
 
-<div class="notification-panel" id="notifPanel" role="dialog" aria-label="Today's tasks" hidden>
+<div class="notification-panel" id="notifPanel" role="dialog" aria-label="Pending tasks" hidden>
     <div class="headrow">
-        <h2>Today’s Tasks</h2>
+        <h2>Pending Tasks</h2>
         <button type="button" class="btn" id="closeNotifPanel">Close</button>
     </div>
     <p class="notif-date">{{ now()->timezone('Europe/London')->format('l, j F Y') }} · Live queue</p>
@@ -150,6 +150,14 @@
                     <span class="motif"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l6 6v18H8z" fill="#e8f1f5" stroke="#253246" stroke-width="2" stroke-linejoin="round"/><path d="M19 4v7h6" fill="#ffd15a" stroke="#253246" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 15v9M11.5 19.5h9" stroke="#CE524E" stroke-width="2.4" stroke-linecap="round"/></svg></span>
                     NEW INSTRUCTIONS
                 </a>
+
+                @if(config('public_intake.enabled'))
+                <a class="nav {{ request()->is('unallocated-cases*') ? 'sel' : '' }}" href="/unallocated-cases">
+                    <span class="motif"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13l5-7h14l5 7v14H4z" fill="#72bed0" stroke="#253246" stroke-width="2"/><path d="M4 17h8l2 4h4l2-4h8" fill="#ffc72c" stroke="#253246" stroke-width="2"/><circle cx="25" cy="6" r="5" fill="#CE524E"/><path d="M25 3v6M22 6h6" stroke="#fff" stroke-width="1.7"/></svg></span>
+                    UNALLOCATED CASES
+                    @if(($unallocatedCount ?? 0)>0)<span class="notif-count" style="position:static;margin-left:auto">{{ $unallocatedCount }}</span>@endif
+                </a>
+                @endif
 
                 @php($casesOpen = request()->is('records/cases') || (request()->is('records/cases/*') && !request()->is('records/cases/create') && !request()->is('records/cases/*/edit')))
                 <button type="button" class="feature-nav {{ $casesOpen ? 'sel' : '' }}" data-submenu-toggle="casesSubnav" aria-expanded="{{ $casesOpen ? 'true' : 'false' }}">

@@ -9,6 +9,18 @@ use App\Http\Controllers\XeroController;
 use App\Http\Middleware\ActiveAccount;
 use Illuminate\Support\Facades\Route;
 
+// Website users have an independent, email-link session; no CRM account is created.
+Route::get('/instruct-online', [\App\Http\Controllers\PublicInstructionsController::class, 'show']);
+Route::post('/instruct-online', [\App\Http\Controllers\PublicInstructionsController::class, 'store'])->middleware('throttle:5,1');
+Route::get('/view-your-case', [\App\Http\Controllers\WebsiteCaseController::class, 'login']);
+Route::post('/view-your-case/link', [\App\Http\Controllers\WebsiteCaseController::class, 'send'])->middleware('throttle:5,1');
+Route::get('/view-your-case/activate/{token}', [\App\Http\Controllers\WebsiteCaseController::class, 'activation'])->where('token','[A-Za-z0-9]{64}')->middleware('throttle:30,1');
+Route::post('/view-your-case/activate/{token}', [\App\Http\Controllers\WebsiteCaseController::class, 'activate'])->where('token','[A-Za-z0-9]{64}')->middleware('throttle:10,1');
+Route::get('/view-your-case/cases/{case?}', [\App\Http\Controllers\WebsiteCaseController::class, 'cases'])->whereNumber('case');
+Route::post('/view-your-case/logout', [\App\Http\Controllers\WebsiteCaseController::class, 'logout']);
+if (config('public_intake.enabled')) {
+    Route::redirect('/online-instructions', '/instruct-online')->name('online-instructions.show');
+}
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'login')->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
@@ -17,9 +29,14 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/xero/webhook', [XeroController::class, 'webhook'])->middleware('throttle:120,1');
 Route::middleware(['auth', ActiveAccount::class])->group(function () {
-    Route::get('/online-instructions', [OnlineInstructionsController::class, 'show'])->name('online-instructions.show');
-    Route::post('/online-instructions', [OnlineInstructionsController::class, 'store'])
-        ->middleware('throttle:5,1')->name('online-instructions.store');
+    Route::get('/unallocated-cases', [\App\Http\Controllers\PublicInstructionsController::class, 'index']);
+    Route::get('/unallocated-cases/{id}', [\App\Http\Controllers\PublicInstructionsController::class, 'review'])->whereNumber('id');
+    Route::post('/unallocated-cases/{id}', [\App\Http\Controllers\PublicInstructionsController::class, 'action'])->whereNumber('id');
+    Route::get('/unallocated-cases/{id}/documents/{document}', [\App\Http\Controllers\PublicInstructionsController::class, 'document'])->whereNumber(['id','document']);
+    if (!config('public_intake.enabled')) {
+        Route::get('/online-instructions', [OnlineInstructionsController::class, 'show'])->name('online-instructions.show');
+        Route::post('/online-instructions', [OnlineInstructionsController::class, 'store'])->middleware('throttle:5,1')->name('online-instructions.store');
+    }
     Route::get('/user-guide', function () {
         abort_unless(auth()->user()->role !== 'client', 403);
         return view('user-guide');

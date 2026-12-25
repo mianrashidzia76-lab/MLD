@@ -55,3 +55,25 @@ Artisan::command('xero:sync {--push : Also create new invoices and void cancelle
 
 // Safety net for anything the Xero webhook misses. Needs the server cron: * * * * * php artisan schedule:run
 Schedule::command('xero:sync')->hourly()->withoutOverlapping();
+
+
+Artisan::command('crm:send-public-intake-mail', function () {
+    if (!config('public_intake.enabled') || config('public_intake.sample_only') || !config('public_intake.send_mail')) return 0;
+    // Scheduler overlap protection; acquire a cache lock for manual invocations as well.
+    $lock = \Illuminate\Support\Facades\Cache::lock('web-intake-mail', 300);
+    if (!$lock->get()) return 0;
+    try {
+        foreach (DB::table('web_mail_outbox')->whereNull('sent_at')->where('available_at','<=',now())->where('attempts','<',10)->orderBy('id')->limit(20)->get() as $mail) {
+            try {
+                $body=\Illuminate\Support\Facades\Crypt::decryptString($mail->encrypted_body);
+                \Illuminate\Support\Facades\Mail::raw($body, fn($message)=>$message->to($mail->recipient)->subject($mail->subject));
+                DB::table('web_mail_outbox')->where('id',$mail->id)->update(['sent_at'=>now(),'encrypted_body'=>\Illuminate\Support\Facades\Crypt::encryptString('[sent]'),'updated_at'=>now()]);
+            } catch (\Throwable $e) {
+                DB::table('web_mail_outbox')->where('id',$mail->id)->update(['attempts'=>$mail->attempts+1,'available_at'=>now()->addMinutes(15),'updated_at'=>now()]);
+                $this->error('Delivery attempt failed for outbox record '.$mail->id);
+            }
+        }
+    } finally { $lock->release(); }
+    return 0;
+})->purpose('Send queued website instruction confirmations securely');
+Schedule::command('crm:send-public-intake-mail')->everyMinute()->withoutOverlapping();
