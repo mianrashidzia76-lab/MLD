@@ -147,7 +147,7 @@ class VerifyOnlineInstructions extends Command
             '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
             '<< /Length '.strlen($contents)." >>\nstream\n".$contents."\nendstream",
         ];
-        $pdf = "%PDF-1.4\n";
+        $pdf = "%PDF-1.4\n%".str_repeat("X", 1200)."\n";
         $table = "xref\n0 6\n0000000000 65535 f \n";
         foreach ($objects as $index => $object) {
             $table .= sprintf("%010d 00000 n \n", strlen($pdf));
