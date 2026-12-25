@@ -150,7 +150,7 @@
         headers: { Accept: 'application/json' }
       });
       const receipt = await response.json();
-      if (response.ok && /^WEB-[A-F0-9-]{36}$/.test(receipt.reference)) {
+      if (response.ok && /^MLD-WEB-[A-F0-9-]{36}$/.test(receipt.reference)) {
         receiptShown = true;
         form.reset();
         form.hidden = true;

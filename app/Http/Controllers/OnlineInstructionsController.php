@@ -60,7 +60,7 @@ class OnlineInstructionsController extends Controller
                 $data['ip_reference_number'] === 'MLD-SAMPLE-ONLINE-INTAKE', 403);
         }
 
-        $reference = 'WEB-'.strtoupper($data['submission_id']);
+        $reference = 'MLD-WEB-'.strtoupper($data['submission_id']);
         $owner = $request->user();
         $existing = $this->existingReceipt($reference, $owner->id);
         if ($existing) {
