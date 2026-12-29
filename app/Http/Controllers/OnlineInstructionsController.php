@@ -16,12 +16,24 @@ class OnlineInstructionsController extends Controller
 {
     public const SAMPLE_EMAIL = 'online-intake-test@example.invalid';
 
+    private const REPORT_TYPES = [
+        'condition-and-prognosis' => 'Condition & Prognosis Report',
+        'causation-and-apportionment' => 'Causation & Apportionment Report',
+        'breach-of-duty-and-causation' => 'Breach of Duty & Causation Report',
+        'records-only-desktop' => 'Records-Only Desktop Report',
+    ];
+
     public function show(Request $request)
     {
         $firm = $this->instructingParty($request);
 
+        $reportType = $request->query('report_type');
+        $selectedReportType = is_string($reportType) ? (self::REPORT_TYPES[$reportType] ?? null) : null;
+
         return response()->view('online-instructions', [
             'firm' => $firm,
+            'reportTypes' => self::REPORT_TYPES,
+            'selectedReportType' => $selectedReportType,
             'submissionId' => (string) Str::uuid(),
         ])->header('Cache-Control', 'private, no-store');
     }
