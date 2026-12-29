@@ -433,7 +433,12 @@
                   Report type <span class="text-red-500">*</span>
 </label>
 <select class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald focus:border-brand-emerald bg-white text-slate-800 transition-all" id="field-discipline" name="report_type" required="">
-<option disabled="" selected="" value="">Select a specialism</option>
+<option disabled value=""<?= $selectedReportType === null ? ' selected' : '' ?>>Select a report type or specialism</option>
+<optgroup label="Medical report types">
+<?php foreach ($reportTypes as $label): ?>
+  <option value="<?= e($label) ?>"<?= $label === $selectedReportType ? ' selected' : '' ?>><?= e($label) ?></option>
+<?php endforeach; ?>
+</optgroup>
 <option value="Orthopaedic Consultant (Spinal / Limbs)">Orthopaedic Consultant (Spinal / Limbs)</option>
 <option value="Consultant Psychiatrist">Consultant Psychiatrist</option>
 <option value="Clinical Psychologist">Clinical Psychologist</option>
