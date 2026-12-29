@@ -26,6 +26,32 @@ class OnlineInstructionsTest extends TestCase
         $this->actingAs($client)->postJson('/online-instructions', $this->details())->assertForbidden();
     }
 
+    public function test_only_supported_report_types_are_preselected(): void
+    {
+        config(['online_intake.enabled' => true, 'online_intake.sample_only' => false]);
+        $this->actingAs($this->handler());
+
+        $reportTypes = [
+            'condition-and-prognosis' => 'Condition & Prognosis Report',
+            'causation-and-apportionment' => 'Causation & Apportionment Report',
+            'breach-of-duty-and-causation' => 'Breach of Duty & Causation Report',
+            'records-only-desktop' => 'Records-Only Desktop Report',
+        ];
+
+        foreach ($reportTypes as $key => $label) {
+            $this->get('/online-instructions?report_type='.$key)
+                ->assertOk()
+                ->assertViewHas('selectedReportType', $label)
+                ->assertSee('value="'.e($label).'" selected', false);
+        }
+
+        foreach (['/online-instructions', '/online-instructions?report_type=unknown', '/online-instructions?report_type[]=records-only-desktop'] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('value="" selected>Select a report type or specialism', false);
+        }
+    }
+
     public function test_repeated_submission_creates_one_new_instruction_from_the_signed_in_firm(): void
     {
         config(['online_intake.enabled' => true, 'online_intake.sample_only' => false]);
