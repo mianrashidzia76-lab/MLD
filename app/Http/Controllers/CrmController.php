@@ -130,6 +130,11 @@ class CrmController extends Controller
         ];
 
         $recentCasesQuery = CrmRecord::where('module', 'cases');
+        $unallocated = $r->routeIs('cases.unallocated');
+        if ($unallocated) {
+            $q->where('reference', 'like', 'MLD-WEB-%')->where('status', 'New');
+        }
+
         if ($r->filled('q')) {
             $term = mb_substr($r->string('q'), 0, 100);
             $recentCasesQuery->where(function ($q) use ($term) {
@@ -327,7 +332,7 @@ class CrmController extends Controller
         // RX/DX lists: newest first, like the old CRM. Other lists: most recently updated first.
         $records = ($kindList ? $q->latest('created_at')->latest('id') : $q->latest('updated_at')->latest('id'))->paginate(20)->withQueryString();
 
-        $archivedCount = in_array($module, CrmRecord::ARCHIVABLE, true)
+        $archivedCount = ! $unallocated && in_array($module, CrmRecord::ARCHIVABLE, true)
             ? ($kindPrefix
                 ? CrmRecord::onlyArchived()->whereIn('module', $kindList && $r->user()->canAccess('cases') ? ['cases', $module] : [$module])->where('reference', 'like', $kindPrefix.'%')->count()
                 : CrmRecord::onlyArchived()->where('module', $module)->when($module === 'contacts' && $r->filled('type'), fn ($aq) => $aq->where('data->type', $r->string('type')))->count())
@@ -344,7 +349,7 @@ class CrmController extends Controller
                 ->get(['data'])->countBy(fn ($c) => $c->data['instructing_party'] ?? '')
             : collect();
 
-        return view('records.index', compact('module', 'def', 'records', 'dailyCounts', 'selectedDay', 'dailyFilter', 'showArchived', 'archivedCount', 'linked', 'kindList', 'projectCounts'));
+        return view('records.index', compact('module', 'def', 'records', 'dailyCounts', 'selectedDay', 'dailyFilter', 'showArchived', 'archivedCount', 'linked', 'kindList', 'projectCounts', 'unallocated'));
     }
 
     public function form(Request $r, string $module, ?int $id = null)
